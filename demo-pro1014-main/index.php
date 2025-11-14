@@ -1,24 +1,29 @@
-<?php 
-// Require toàn bộ các file khai báo môi trường, thực thi,...(không require view)
+<?php
+require_once "controllers/TourController.php";
 
-// Require file Common
-require_once './commons/env.php'; // Khai báo biến môi trường
-require_once './commons/function.php'; // Hàm hỗ trợ
+$act = $_GET["act"] ?? "";
 
-// Require toàn bộ file Controllers
-require_once './controllers/ProductController.php';
+$controller = new TourController();
 
-// Require toàn bộ file Models
-require_once './models/ProductModel.php';
-
-// Route
-$act = $_GET['act'] ?? '/';
-
-
-// Để bảo bảo tính chất chỉ gọi 1 hàm Controller để xử lý request thì mình sử dụng match
-
-match ($act) {
-    // Trang chủ
-    '/'=>(new ProductController())->Home(),
-
-};
+switch ($act) {
+    case "tour":
+        $controller->index(); // trang quản lý tour (có nút Thêm/Sửa/Xóa)
+        break;
+    case "tour-create":
+        $controller->create();
+        break;
+    case "tour-store":
+        $controller->store();
+        break;
+    case "tour-edit":
+        $controller->edit();
+        break;
+    case "tour-update":
+        $controller->update();
+        break;
+    case "tour-delete":
+        $controller->delete();
+        break;
+    default:
+        include "views/home.php"; // đây là trang chủ người dùng
+}
